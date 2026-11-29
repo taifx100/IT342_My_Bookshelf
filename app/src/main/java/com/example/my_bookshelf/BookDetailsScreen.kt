@@ -5,10 +5,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
+/* Extra
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState */
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,7 +20,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -30,7 +30,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
-import coil3.compose.AsyncImage
 import com.example.my_bookshelf.ui.theme.*
 
 @Composable
@@ -41,11 +40,6 @@ fun BookDetailsScreen(
     onDelete: () -> Unit = {}   // empty for now
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
-
-    // true if the cover image link failed to load,
-    // then we show the colored cover instead
-    var imageFailed by remember(book.coverUrl) { mutableStateOf(false) }
-    val showImage = book.coverUrl.isNotBlank() && !imageFailed
 
     // coverColors changes based on the book cover color
     val coverColors = coverGradientColors(book.coverColor)
@@ -70,7 +64,7 @@ fun BookDetailsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+              // .verticalScroll(rememberScrollState())
         ) {
             // At the top: colored area (360dp)
             Box(
@@ -98,7 +92,7 @@ fun BookDetailsScreen(
                         .background(PureWhite.copy(alpha = 0.12f), CircleShape)
                 )
 
-                // Back button (white circle 46dp)
+                // Back button
                 Box(
                     modifier = Modifier
                         .offset(x = 24.dp, y = 48.dp)
@@ -126,7 +120,7 @@ fun BookDetailsScreen(
                     }
                 }
 
-                // Book cover box (140 x 200)
+                // Book cover box
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
@@ -137,41 +131,30 @@ fun BookDetailsScreen(
                         .clip(coverShape)
                         .background(Brush.verticalGradient(coverColors))
                 ) {
-                    if (showImage) {
-                        // real cover image from the link
-                        AsyncImage(
-                            model = book.coverUrl,
-                            contentDescription = book.title,
-                            contentScale = ContentScale.Crop,
-                            onError = { imageFailed = true },
-                            modifier = Modifier.fillMaxSize()
-                        )
-                    } else {
-                        // when no image: colored cover with drawing + title
-                        CoverDecoration(
-                            coverType = book.coverColor,
-                            modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .fillMaxWidth()
-                                .height(110.dp)
-                        )
+                    // colored cover with drawing + title
+                    CoverDecoration(
+                        coverType = book.coverColor,
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .height(110.dp)
+                    )
 
-                        Text(
-                            text = book.title,
-                            fontFamily = AmiriFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 20.sp,
-                            lineHeight = 25.sp,
-                            color = titleColor,
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier
-                                .align(Alignment.BottomStart)
-                                .padding(start = 12.dp, end = 18.dp, bottom = 14.dp)
-                        )
-                    }
+                    Text(
+                        text = book.title,
+                        fontFamily = AmiriFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp,
+                        lineHeight = 25.sp,
+                        color = titleColor,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(start = 12.dp, end = 18.dp, bottom = 14.dp)
+                    )
 
-                    // thin dark strip on the right side of the cover, like a book spine
+                    // book spine
                     Box(
                         modifier = Modifier
                             .align(Alignment.CenterEnd)
@@ -182,7 +165,7 @@ fun BookDetailsScreen(
                 }
             }
 
-            // "About this book" card: white sheet that starts at 300dp and overlaps the colored area
+            // "About this book" card
             Column(
                 modifier = Modifier
                     .offset(y = (-60).dp)
