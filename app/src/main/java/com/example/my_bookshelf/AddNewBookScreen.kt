@@ -1,3 +1,4 @@
+
 package com.example.my_bookshelf
 
 import androidx.compose.foundation.Canvas
@@ -32,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.my_bookshelf.ui.theme.*
+import java.util.Calendar
 import java.util.UUID
 
 @Composable
@@ -163,6 +165,7 @@ fun AddNewBookScreen(
                         .trim()
 
                     val parsedYear = cleanYear.toIntOrNull()
+                    val currentYear = Calendar.getInstance().get(Calendar.YEAR)
 
                     // Validate each required field separately
                     if (title.isBlank()) {
@@ -173,9 +176,17 @@ fun AddNewBookScreen(
 
                         error = "Please enter the author name."
 
-                    } else if (parsedYear == null || parsedYear <= 0) {
+                    } else if (parsedYear == null || parsedYear <= 0 || parsedYear > currentYear) {
 
-                        error = "Please enter a valid publication year."
+                        error = "Please enter a publication year between 1 and $currentYear."
+
+                    } else if (category.split('،', ',').all { it.isBlank() }) {
+
+                        error = "Please enter the book category."
+
+                    } else if (description.isBlank()) {
+
+                        error = "Please enter a book description."
 
                     } else {
 
