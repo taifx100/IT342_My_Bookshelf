@@ -1,4 +1,3 @@
-
 package com.example.my_bookshelf
 
 import androidx.compose.foundation.Canvas
@@ -168,7 +167,7 @@ fun EditBookScreen(
 
             Spacer(Modifier.height(12.dp))
 
-            // Cancel button (uses the original onCancel)
+            // Cancel button
             BookFormCancelButton(onClick = onCancel)
         }
     }

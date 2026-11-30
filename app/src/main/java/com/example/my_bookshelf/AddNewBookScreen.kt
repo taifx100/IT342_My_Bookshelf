@@ -1,4 +1,3 @@
-
 package com.example.my_bookshelf
 
 import androidx.compose.foundation.Canvas
@@ -125,7 +124,7 @@ fun AddNewBookScreen(
 
             Spacer(Modifier.height(14.dp))
 
-            // Category comes BEFORE the description
+            // Book category
             AddBookField(
                 label = "Category",
                 value = category,
@@ -211,7 +210,7 @@ fun AddNewBookScreen(
 
             Spacer(Modifier.height(12.dp))
 
-            // Cancel button (uses the original onCancel)
+            // Cancel button
             BookFormCancelButton(onClick = onCancel)
         }
     }
@@ -316,7 +315,7 @@ fun CoverPickerRow(
 
         Spacer(Modifier.width(16.dp))
 
-        // weight(1f): the column never goes outside the screen width
+        // Use the remaining available width
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = "Book cover",

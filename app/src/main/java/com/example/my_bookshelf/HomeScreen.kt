@@ -36,7 +36,7 @@ fun HomeScreen(
     onBookClick: (Book) -> Unit,
     onAddBookClick: () -> Unit,
     onSignOut: () -> Unit,
-    books: List<Book> = initialBooks
+    books: List<Book>
 ) {
     val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
 
@@ -285,7 +285,7 @@ private fun ShelfBookItem(
     }
 }
 
-// Public (was private) so Add / Edit / Details draw the same cover drawings
+// Shared cover decorations used across book screens
 @Composable
 fun CoverDecoration(
     coverType: String,

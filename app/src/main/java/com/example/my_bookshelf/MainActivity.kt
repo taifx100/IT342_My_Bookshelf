@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
 
             val context = LocalContext.current
 
-            // Shows a short error message
+            // Displays an error message
             fun showMessage(message: String) {
                 Toast.makeText(context, message, Toast.LENGTH_LONG).show()
             }

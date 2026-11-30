@@ -25,7 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.my_bookshelf.ui.theme.*
@@ -304,6 +303,11 @@ fun SignUpScreen(
                         errorMessage = ""
 
                         when {
+                            email.isBlank() -> {
+                                errorMessage =
+                                    "Please enter your email."
+                            }
+
                             !Patterns.EMAIL_ADDRESS
                                 .matcher(email.trim())
                                 .matches() -> {
@@ -311,9 +315,19 @@ fun SignUpScreen(
                                     "Please enter a valid email."
                             }
 
+                            password.isBlank() -> {
+                                errorMessage =
+                                    "Please enter your password."
+                            }
+
                             password.length < 6 -> {
                                 errorMessage =
                                     "Password must be at least 6 characters."
+                            }
+
+                            confirmPassword.isBlank() -> {
+                                errorMessage =
+                                    "Please confirm your password."
                             }
 
                             password != confirmPassword -> {
@@ -533,4 +547,3 @@ private fun SignUpShelfIllustration(
         )
     }
 }
-

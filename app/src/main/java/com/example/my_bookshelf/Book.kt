@@ -8,7 +8,6 @@ data class Book(
     val category: String = "",
     val description: String = "",
     val coverColor: String = "sand",
-    val coverUrl: String = "",
     val createdAt: Long = 0L
 )
 

@@ -5,9 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
-/* Extra
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState */
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -36,8 +33,8 @@ import com.example.my_bookshelf.ui.theme.*
 fun BookDetailsScreen(
     book: Book,
     onBack: () -> Unit,
-    onEdit: () -> Unit = {},    // empty for now
-    onDelete: () -> Unit = {}   // empty for now
+    onEdit: () -> Unit = {},
+    onDelete: () -> Unit = {}
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -64,7 +61,6 @@ fun BookDetailsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-              // .verticalScroll(rememberScrollState())
         ) {
             // At the top: colored area (360dp)
             Box(
@@ -436,7 +432,7 @@ private fun DetailsChip(text: String, backgroundColor: Color, textColor: Color) 
     }
 }
 
-// Preview (private so it won't mess up the other screens' previews)
+// Book details screen preview
 @Preview(showBackground = true)
 @Composable
 private fun BookDetailsScreenPreview() {

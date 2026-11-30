@@ -3,14 +3,11 @@ package com.example.my_bookshelf
 import android.util.Patterns
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -54,8 +51,6 @@ fun LoginScreen(
             .fillMaxSize()
             .background(Paper)
     ) {
-        val screenWidth = maxWidth
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -570,4 +565,3 @@ private fun LoginShelfIllustration(
         )
     }
 }
-

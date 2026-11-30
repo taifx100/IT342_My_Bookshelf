@@ -1,3 +1,4 @@
+
 package com.example.my_bookshelf
 
 import com.google.firebase.firestore.CollectionReference
@@ -26,7 +27,6 @@ class BookRepository(private val userId: String) {
         "category" to category,
         "description" to description,
         "coverColor" to coverColor,
-        "coverUrl" to coverUrl,
         "createdAt" to createdAt
     )
 
@@ -149,8 +149,7 @@ class BookRepository(private val userId: String) {
             "year" to book.year,
             "category" to book.category,
             "description" to book.description,
-            "coverColor" to book.coverColor,
-            "coverUrl" to book.coverUrl
+            "coverColor" to book.coverColor
         )
 
         booksRef.document(book.id)
